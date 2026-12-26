@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Stop Watch</h1>
+    <h2 id="display">00:00</h2>
+
+    <button onclick="start()">Start</button>
+    <button onclick="stop()">Stop</button>
+    <button onclick="reset()">Reset</button>
+    <button onclick="lap()">Lap</button>
+
+    <ol id="laps"></ol>
+
+    <script>
+        let seconds = 0;
+        let timer = null;
+
+        let display = document.getElementById("display");
+        let laps = document.getElementById("laps");
+
+        function showTime() {
+            let min = Math.floor(seconds / 60);
+            let sec = seconds % 60;
+
+            if (min < 10) {
+                min = "0" + min;
+            }
+            if(sec < 10){
+                sec = "0" + sec;
+            }
+
+            display.textContent = min + ":" + sec;
+        };
+
+        function start() {
+            if (timer === null){
+                timer = setInterval(function(){
+                   seconds++;
+                   showTime();
+                }, 1000);
+            }
+        };
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        };
+
+        function lap() {
+            if (timer !== null){
+                laps.innerHTML += "<li>" + display.textContent + "</li>";
+            }
+        };
+
+        function reset() {
+            stop();
+            seconds = 0;
+            showTime();
+            laps.innerHTML = "";
+        };
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mystery Message</h1>
+    <button id="welcomeBtn">Open Message</button>
+    <p id="message"></p>
+
+
+    <script>
+        const welcomeBtn = document.getElementById("welcomeBtn");
+        const message = document.getElementById("message");
+
+        welcomeBtn.addEventListener("click", () => {
+            welcomeBtn.disabled = true;
+            message.textContent = "Opening....."
+
+            setTimeout(() => {
+                 welcomeBtn.disabled = false;
+                message.textContent = "Welcome to the world of JavaScript!";
+            }, 2000);
+           
+
+        });
+    </script>
+</body>
+</html>
